@@ -101,10 +101,10 @@
     },
     {
       "capability": "owner administration",
-      "source": "No owner account specified",
+      "source": "Owner-specified confirmed account",
       "outcome": "configure",
-      "status": "pending",
-      "next_action": "User supplies email, signs up and verifies ownership; assign admin only to that confirmed account."
+      "status": "verified",
+      "next_action": ""
     }
   ],
   "verification_notes": [
