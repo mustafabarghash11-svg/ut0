@@ -9,6 +9,9 @@ import { EventCountdown } from "@/components/EventCountdown";
 import { CustomSectionView } from "@/components/CustomSectionView";
 import { StreamerCard } from "@/components/StreamerCard";
 import { Reveal } from "@/components/Reveal";
+import { SectionHeader } from "@/components/SectionHeader";
+import { GlowCard } from "@/components/GlowCard";
+import { Footer } from "@/components/Footer";
 import heroBgAsset from "@/assets/hero-bg.jpg.asset.json";
 const heroBg = heroBgAsset.url;
 
@@ -33,8 +36,8 @@ function Home() {
     <div dir="rtl" className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <SideNav />
 
-      <header className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 overflow-hidden">
-        {/* الخلفية */}
+      {/* ===== Hero ===== */}
+      <header className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-20">
         <div
           className="absolute inset-0"
           style={{
@@ -44,29 +47,28 @@ function Home() {
             backgroundBlendMode: "normal, luminosity",
           }}
         />
-        {/* توهّج مركزي خفيف */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="pointer-events-none absolute inset-0"
           style={{
             background:
               "radial-gradient(60rem 30rem at 50% 20%, oklch(0.54 0.26 262 / 0.25), transparent 60%)",
           }}
         />
 
-        <div className="relative z-10 text-center max-w-3xl">
-          <UltraLogo className="h-36 w-28 mx-auto mb-4 drop-shadow-[0_0_30px_oklch(0.54_0.26_262/0.5)]" />
-          <h1 className="text-4xl sm:text-6xl md:text-7xl mb-5">
+        <div className="relative z-10 max-w-3xl text-center">
+          <UltraLogo className="mx-auto mb-4 h-36 w-28 drop-shadow-[0_0_30px_oklch(0.54_0.26_262/0.5)]" />
+          <h1 className="mb-5 text-4xl sm:text-6xl md:text-7xl">
             {data.siteName === "ULTRA TEAM" ? <UltraWordmark /> : data.siteName}
           </h1>
-          <p className="text-lg md:text-2xl font-bold leading-relaxed">{data.tagline}</p>
-          <p className="text-base md:text-lg text-muted-foreground mb-6">
+          <p className="text-lg font-bold leading-relaxed md:text-2xl">{data.tagline}</p>
+          <p className="mb-6 text-base text-muted-foreground md:text-lg">
             ننافس في الميدان، ونبدع على الشاشة
           </p>
-          <ul className="flex justify-center gap-3 mb-8 font-bold text-sm md:text-base">
+          <ul className="mb-8 flex justify-center gap-3 text-sm font-bold md:text-base">
             {["بطولات", "تحديات", "بثوث مباشرة"].map((x) => (
               <li key={x} className="flex items-center gap-3 last:[&>span]:hidden">
                 {x}
-                <span aria-hidden className="text-accent font-black">//</span>
+                <span aria-hidden className="font-black text-accent">//</span>
               </li>
             ))}
           </ul>
@@ -74,7 +76,7 @@ function Home() {
             <Button
               asChild
               size="lg"
-              className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base px-8 shadow-[0_0_40px_oklch(0.54_0.26_262/0.5)]"
+              className="bg-accent px-8 text-base font-bold text-accent-foreground shadow-[0_0_40px_oklch(0.54_0.26_262/0.5)] hover:bg-accent/90"
             >
               <a href={safeHref(data.discordLink)} target="_blank" rel="noreferrer">
                 انضم للديسكورد
@@ -85,11 +87,10 @@ function Home() {
           </div>
         </div>
 
-        {/* مؤشر التمرير */}
         <a
           href="#stats"
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-muted-foreground animate-bounce"
           aria-label="تمرير للأسفل"
+          className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 animate-bounce text-muted-foreground"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M6 9l6 6 6-6" />
@@ -97,70 +98,66 @@ function Home() {
         </a>
       </header>
 
-      {/* Event countdown */}
+      {/* ===== Event countdown ===== */}
       {data.upcomingEvent && (
         <Reveal>
           <EventCountdown event={data.upcomingEvent} />
         </Reveal>
       )}
 
-      {/* Server stats */}
+      {/* ===== Server stats ===== */}
       {data.serverStats.length > 0 && (
-        <section id="stats" className="py-20 px-6 max-w-6xl mx-auto">
+        <section id="stats" className="mx-auto max-w-6xl px-6 py-20">
           <Reveal>
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-5xl font-black">إحصائيات السيرفر</h2>
-            </div>
+            <SectionHeader title="إحصائيات السيرفر" eyebrow="بالأرقام" />
           </Reveal>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
             {data.serverStats.map((s, i) => (
               <Reveal key={s.id} delay={i * 80}>
-                <div className="group relative rounded-2xl bg-card border border-border p-6 text-center hover:border-accent transition-all hover:-translate-y-1 hover:shadow-[0_20px_50px_-15px_oklch(0.54_0.26_262/0.4)] overflow-hidden">
-                  <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="text-4xl mb-3">{s.icon}</div>
-                  <div className="text-3xl md:text-4xl font-black text-accent mb-1">{s.value}</div>
+                <GlowCard className="text-center">
+                  <div className="mb-3 text-4xl">{s.icon}</div>
+                  <div className="mb-1 text-3xl font-black text-accent md:text-4xl">{s.value}</div>
                   <div className="text-sm text-muted-foreground">{s.label}</div>
-                </div>
+                </GlowCard>
               </Reveal>
             ))}
           </div>
         </section>
       )}
 
-      {/* Server perks */}
+      {/* ===== Server perks ===== */}
       {data.serverPerks.length > 0 && (
-        <section className="py-20 px-6 max-w-6xl mx-auto">
+        <section className="mx-auto max-w-6xl px-6 py-20">
           <Reveal>
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-5xl font-black">مميزات السيرفر</h2>
-            </div>
+            <SectionHeader title="مميزات السيرفر" eyebrow="لماذا نحن؟" />
           </Reveal>
-          <div className="grid sm:grid-cols-2 gap-5">
+          <div className="grid gap-5 sm:grid-cols-2">
             {data.serverPerks.map((p, i) => (
               <Reveal key={p.id} delay={i * 80}>
-                <div className="rounded-2xl bg-card border border-border p-6 flex gap-4 items-start hover:border-accent transition-all">
-                  <div className="text-4xl shrink-0">{p.icon}</div>
+                <GlowCard className="flex items-start gap-4">
+                  <div className="shrink-0 text-4xl">{p.icon}</div>
                   <div>
-                    <h3 className="text-xl font-black mb-1">{p.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{p.description}</p>
+                    <h3 className="mb-1 text-xl font-black">{p.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{p.description}</p>
                   </div>
-                </div>
+                </GlowCard>
               </Reveal>
             ))}
           </div>
         </section>
       )}
 
-      {/* Streamers / Creators */}
+      {/* ===== Streamers ===== */}
       {data.streamers.length > 0 && (
-        <section className="py-20 px-6 max-w-6xl mx-auto">
+        <section className="mx-auto max-w-6xl px-6 py-20">
           <Reveal>
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-5xl font-black">المبدعون واليوتيوبرز</h2>
-              <p className="text-muted-foreground mt-4">تابع أفضل صنّاع المحتوى عندنا</p>
-            </div>
+            <SectionHeader
+              title="المبدعون واليوتيوبرز"
+              subtitle="تابع أفضل صنّاع المحتوى عندنا"
+              eyebrow="صنّاع المحتوى"
+            />
           </Reveal>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {data.streamers.map((s, i) => (
               <Reveal key={s.id} delay={i * 80}>
                 <StreamerCard streamer={s} />
@@ -170,7 +167,7 @@ function Home() {
         </section>
       )}
 
-      {/* Custom sections */}
+      {/* ===== Custom sections ===== */}
       {data.customSections
         .filter((s) => s.active !== false)
         .map((s) => (
@@ -179,10 +176,8 @@ function Home() {
           </Reveal>
         ))}
 
-      <footer className="border-t border-border py-8 px-6 text-center text-sm text-muted-foreground">
-        جميع الحقوق محفوظة <span className="text-accent font-black">//</span>{" "}
-        <bdi>© {new Date().getFullYear()} {data.siteName}</bdi>
-      </footer>
+      {/* ===== Footer ===== */}
+      <Footer siteName={data.siteName} />
     </div>
   );
 }
