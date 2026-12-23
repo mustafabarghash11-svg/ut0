@@ -13,6 +13,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { GlowCard } from "@/components/GlowCard";
 import { IconBadge } from "@/components/IconBadge";
 import { Footer } from "@/components/Footer";
+import { AnimatedBackground } from "@/components/AnimatedBackground";
 import heroBgAsset from "@/assets/hero-bg.jpg.asset.json";
 const heroBg = heroBgAsset.url;
 
@@ -39,6 +40,7 @@ function Home() {
 
       {/* ===== Hero ===== */}
       <header className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-20">
+        {/* 1) الصورة + التدرّج */}
         <div
           className="absolute inset-0"
           style={{
@@ -48,6 +50,14 @@ function Home() {
             backgroundBlendMode: "normal, luminosity",
           }}
         />
+
+        {/* 2) الشبكة المتحركة */}
+        <div className="animated-grid pointer-events-none absolute inset-0" />
+
+        {/* 3) الجزيئات العائمة */}
+        <AnimatedBackground />
+
+        {/* 4) التوهّج المركزي */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -56,6 +66,7 @@ function Home() {
           }}
         />
 
+        {/* 5) المحتوى */}
         <div className="relative z-10 max-w-3xl text-center">
           <UltraLogo className="mx-auto mb-4 h-36 w-28 drop-shadow-[0_0_30px_oklch(0.54_0.26_262/0.5)]" />
           <h1 className="mb-5 text-4xl sm:text-6xl md:text-7xl">
@@ -88,6 +99,7 @@ function Home() {
           </div>
         </div>
 
+        {/* 6) مؤشر التمرير */}
         <a
           href="#stats"
           aria-label="تمرير للأسفل"
