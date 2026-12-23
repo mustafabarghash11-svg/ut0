@@ -14,53 +14,74 @@ export function SideNav() {
 
   return (
     <>
+      {/* زر القائمة */}
       <button
         onClick={() => setOpen(true)}
         aria-label="فتح القائمة"
-        className="fixed top-5 right-5 z-40 p-3 rounded-xl bg-card/80 backdrop-blur border border-border hover:border-accent transition-colors"
+        className="group fixed top-5 right-5 z-40 rounded-xl border border-border bg-card/80 p-3 backdrop-blur-lg transition-all hover:border-accent hover:bg-card hover:shadow-[0_0_24px_oklch(0.54_0.26_262/0.35)] active:scale-95"
       >
-        <Menu className="w-6 h-6 text-accent" />
+        <Menu className="h-6 w-6 text-accent transition-transform group-hover:rotate-90" />
       </button>
 
+      {/* الطبقة المعتمة */}
       <div
         onClick={() => setOpen(false)}
-        className={`fixed inset-0 z-40 bg-background/70 backdrop-blur-sm transition-opacity ${open ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+        className={`fixed inset-0 z-40 bg-background/70 backdrop-blur-sm transition-opacity duration-300 ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
       />
 
+      {/* القائمة الجانبية */}
       <aside
         dir="rtl"
-        className={`fixed top-0 right-0 z-50 h-full w-80 max-w-[85vw] bg-card border-l border-border shadow-2xl transition-transform duration-300 overflow-y-auto ${open ? "translate-x-0" : "translate-x-full"}`}
+        className={`fixed top-0 right-0 z-50 h-full w-80 max-w-[85vw] overflow-y-auto border-l border-border bg-card/95 shadow-2xl backdrop-blur-xl transition-transform duration-300 ease-out ${
+          open ? "translate-x-0" : "translate-x-full"
+        }`}
       >
-        <div className="flex items-center justify-between p-5 border-b border-border">
+        {/* رأس القائمة */}
+        <div className="flex items-center justify-between border-b border-border p-5">
           <div className="flex items-center gap-3">
-            <UltraLogo className="h-10 w-10" />
-            <span className="font-bold">{data.siteName}</span>
+            <UltraLogo className="h-10 w-10 drop-shadow-[0_0_16px_oklch(0.54_0.26_262/0.5)]" />
+            <span className="font-black tracking-tight">{data.siteName}</span>
           </div>
-          <button onClick={() => setOpen(false)} aria-label="إغلاق" className="p-2 hover:text-accent">
-            <X className="w-5 h-5" />
+          <button
+            onClick={() => setOpen(false)}
+            aria-label="إغلاق"
+            className="rounded-lg p-2 transition-colors hover:bg-secondary hover:text-accent"
+          >
+            <X className="h-5 w-5" />
           </button>
         </div>
 
+        {/* كارت المستخدم */}
         {mounted && user && profile && (
           <Link
             to="/account"
             onClick={() => setOpen(false)}
-            className="block mx-5 mt-5 p-3 rounded-xl bg-gradient-to-l from-accent/15 to-transparent border border-accent/30 hover:border-accent transition"
+            className="mx-5 mt-5 block rounded-xl border border-accent/30 bg-gradient-to-l from-accent/15 via-accent/5 to-transparent p-3 transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_8px_24px_-8px_oklch(0.54_0.26_262/0.5)]"
           >
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full overflow-hidden bg-muted shrink-0">
-                {profile.avatar_url ? <img src={profile.avatar_url} alt="" className="w-full h-full object-cover" /> :
-                  <div className="w-full h-full flex items-center justify-center"><UserIcon className="w-5 h-5" /></div>}
+              <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-accent/50 bg-muted">
+                {profile.avatar_url ? (
+                  <img src={profile.avatar_url} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center">
+                    <UserIcon className="h-5 w-5" />
+                  </div>
+                )}
               </div>
               <div className="min-w-0 flex-1">
-                <div className="font-bold text-sm truncate">{profile.display_name}</div>
-                <div className="text-xs text-accent">Lv {profile.level} · {profile.points} نقطة</div>
+                <div className="truncate text-sm font-bold">{profile.display_name}</div>
+                <div className="text-xs text-accent">
+                  Lv {profile.level} · {profile.points} نقطة
+                </div>
               </div>
             </div>
           </Link>
         )}
 
-        <nav className="p-5 space-y-1">
+        {/* الروابط */}
+        <nav className="space-y-1 p-5">
           <NavLink to="/" onClick={() => setOpen(false)}>الصفحة الرئيسية</NavLink>
           <NavLink to="/games" onClick={() => setOpen(false)}>الألعاب</NavLink>
           <NavLink to="/tournaments" onClick={() => setOpen(false)}>البطولات</NavLink>
@@ -76,16 +97,17 @@ export function SideNav() {
             <NavLink to="/account" onClick={() => setOpen(false)}>حسابي</NavLink>
           )}
 
+          {/* أقسام مخصصة */}
           {data.customSections.length > 0 && (
-            <div className="pt-3 mt-3 border-t border-border">
-              <p className="px-4 pb-2 text-xs text-muted-foreground tracking-widest">// أقسام</p>
+            <div className="mt-3 border-t border-border pt-3">
+              <p className="px-4 pb-2 text-xs tracking-widest text-muted-foreground">// أقسام</p>
               {data.customSections.map((s) => (
                 <Link
                   key={s.id}
                   to="/s/$slug"
                   params={{ slug: s.slug }}
                   onClick={() => setOpen(false)}
-                  className="block px-4 py-3 rounded-lg text-base hover:bg-accent/10 hover:text-accent transition-colors"
+                  className="block rounded-lg px-4 py-3 text-base transition-colors hover:bg-accent/10 hover:text-accent"
                 >
                   {s.title}
                 </Link>
@@ -93,11 +115,12 @@ export function SideNav() {
             </div>
           )}
 
+          {/* زر الديسكورد */}
           <a
             href={safeHref(data.discordLink)}
             target="_blank"
             rel="noreferrer"
-            className="block mt-4 px-4 py-3 rounded-lg bg-accent text-accent-foreground text-center font-bold hover:bg-accent/90"
+            className="mt-4 block rounded-lg bg-accent px-4 py-3 text-center font-bold text-accent-foreground shadow-[0_0_30px_oklch(0.54_0.26_262/0.35)] transition-all hover:-translate-y-0.5 hover:bg-accent/90"
           >
             انضم للديسكورد
           </a>
@@ -107,18 +130,41 @@ export function SideNav() {
   );
 }
 
-type NavTo = "/" | "/games" | "/tournaments" | "/shop" | "/streamers" | "/leaderboard" | "/hall-of-fame" | "/auth" | "/account";
+type NavTo =
+  | "/"
+  | "/games"
+  | "/tournaments"
+  | "/shop"
+  | "/streamers"
+  | "/leaderboard"
+  | "/hall-of-fame"
+  | "/auth"
+  | "/account";
 
-function NavLink({ to, onClick, children }: { to: NavTo; onClick: () => void; children: React.ReactNode }) {
+function NavLink({
+  to,
+  onClick,
+  children,
+}: {
+  to: NavTo;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
   return (
     <Link
       to={to}
       onClick={onClick}
       activeOptions={{ exact: true }}
-      activeProps={{ className: "block px-4 py-3 rounded-lg text-base bg-accent/15 text-accent font-bold transition-colors" }}
-      inactiveProps={{ className: "block px-4 py-3 rounded-lg text-base hover:bg-accent/10 hover:text-accent transition-colors" }}
+      activeProps={{
+        className:
+          "block px-4 py-3 rounded-lg text-base bg-accent/15 text-accent font-bold transition-colors border-r-2 border-accent",
+      }}
+      inactiveProps={{
+        className:
+          "block px-4 py-3 rounded-lg text-base hover:bg-accent/10 hover:text-accent transition-colors",
+      }}
     >
       {children}
     </Link>
   );
-                                                          }
+}
