@@ -200,3 +200,18 @@
   96% { transform: rotate(1.5deg); }
   98% { transform: rotate(-1deg); }
 }
+/* ===== خلفية شبكة متحركة ===== */
+@keyframes grid-pan {
+  0% { background-position: 0 0; }
+  100% { background-position: 48px 48px; }
+}
+
+.animated-grid {
+  background-image:
+    linear-gradient(oklch(0.62 0.22 260 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.62 0.22 260 / 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: grid-pan 12s linear infinite;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
