@@ -4,9 +4,8 @@ import { UltraLogo } from "./UltraLogo";
 export function Footer({ siteName }: { siteName: string }) {
   return (
     <footer className="border-t border-border bg-card/40">
-      <div className="container mx-auto max-w-6xl px-6 py-12">
+      <div className="mx-auto max-w-6xl px-6 py-12">
         <div className="grid gap-8 md:grid-cols-3">
-          {/* العلامة */}
           <div>
             <div className="flex items-center gap-3">
               <UltraLogo className="h-10 w-8" />
@@ -17,7 +16,6 @@ export function Footer({ siteName }: { siteName: string }) {
             </p>
           </div>
 
-          {/* روابط */}
           <div>
             <h3 className="mb-4 text-sm font-black text-foreground">روابط سريعة</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
@@ -28,7 +26,6 @@ export function Footer({ siteName }: { siteName: string }) {
             </ul>
           </div>
 
-          {/* مجتمع */}
           <div>
             <h3 className="mb-4 text-sm font-black text-foreground">المجتمع</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
@@ -42,7 +39,7 @@ export function Footer({ siteName }: { siteName: string }) {
           <span>
             © {new Date().getFullYear()} {siteName} — جميع الحقوق محفوظة
           </span>
-          <span className="text-accent font-black">//</span>
+          <span className="font-black text-accent">//</span>
         </div>
       </div>
     </footer>
