@@ -1,175 +1,74 @@
-/* =========================================
-   1) الخطوط (تأكد إنها أول سطر)
-   ========================================= */
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@400;600;700;800&display=swap");
-
-/* =========================================
-   2) Tailwind
-   ========================================= */
 @import "tailwindcss";
 
-/* =========================================
-   3) الألوان (Design Tokens) — وضع نهاري
-   ========================================= */
-:root {
-  --background: 220 20% 98%;
-  --surface: 0 0% 100%;
-  --surface-2: 220 20% 96%;
-
-  --foreground: 222 47% 11%;
-  --muted-foreground: 215 16% 47%;
-
-  --primary: 243 75% 59%;
-  --primary-foreground: 0 0% 100%;
-
-  --success: 142 71% 45%;
-  --warning: 38 92% 50%;
-  --danger: 0 84% 60%;
-
-  --border: 220 13% 91%;
-  --ring: 243 75% 59%;
-
-  --shadow-sm: 0 1px 2px hsl(220 43% 11% / 0.06);
-  --shadow-md: 0 4px 12px hsl(220 43% 11% / 0.08);
-  --shadow-lg: 0 12px 32px hsl(220 43% 11% / 0.12);
-
-  --radius: 0.75rem;
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 243 75% 59%;
+    --radius: 0.75rem;
+  }
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+    --card: 222 40% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 40% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 243 75% 65%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 222 40% 14%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 40% 14%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 222 40% 14%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 243 75% 65%;
+  }
+  * { border-color: hsl(var(--border)); }
+  html { font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif; }
+  body { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+  h1, h2, h3, h4 { font-family: "Cairo", sans-serif; font-weight: 700; }
 }
 
-/* =========================================
-   4) الألوان — وضع ليلي
-   ========================================= */
-.dark {
-  --background: 222 47% 8%;
-  --surface: 222 40% 11%;
-  --surface-2: 222 40% 14%;
-
-  --foreground: 210 40% 98%;
-  --muted-foreground: 215 20% 65%;
-
-  --primary: 243 75% 65%;
-  --primary-foreground: 222 47% 11%;
-
-  --border: 217 33% 20%;
-  --ring: 243 75% 65%;
-}
-
-/* =========================================
-   5) ربط الألوان مع Tailwind v4
-   ========================================= */
 @theme inline {
   --color-background: hsl(var(--background));
-  --color-surface: hsl(var(--surface));
-  --color-surface-2: hsl(var(--surface-2));
   --color-foreground: hsl(var(--foreground));
-  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-success: hsl(var(--success));
-  --color-warning: hsl(var(--warning));
-  --color-danger: hsl(var(--danger));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
-
-  --radius-DEFAULT: var(--radius);
-  --shadow-sm: var(--shadow-sm);
-  --shadow-md: var(--shadow-md);
-  --shadow-lg: var(--shadow-lg);
-}
-
-/* =========================================
-   6) الأساسيات
-   ========================================= */
-@layer base {
-  * {
-    border-color: hsl(var(--border));
-  }
-
-  html {
-    font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
-    scroll-behavior: smooth;
-  }
-
-  body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    transition: background-color 200ms ease, color 200ms ease;
-  }
-
-  h1, h2, h3, h4 {
-    font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  /* وصولية: إطار واضح عند التركيز بالكيبورد */
-  :focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
-  }
-
-  /* تحديد النص */
-  ::selection {
-    background-color: hsl(var(--primary) / 0.25);
-  }
-}
-
-/* =========================================
-   7) Scrollbar مخصص
-   ========================================= */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: hsl(var(--surface-2));
-}
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.3);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.5);
-}
-
-/* Firefox */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: hsl(var(--muted-foreground) / 0.3) hsl(var(--surface-2));
-}
-
-/* =========================================
-   8) أدوات مساعدة (Utilities)
-   ========================================= */
-@layer utilities {
-  /* بطاقة احترافية */
-  .card-pro {
-    @apply rounded-xl border border-border bg-surface p-6 shadow-sm transition-shadow;
-  }
-  .card-pro:hover {
-    box-shadow: var(--shadow-md);
-  }
-
-  /* هيدر زجاجي */
-  .glass-header {
-    background-color: hsl(var(--background) / 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-
-  /* تدرّج خفيف للـ Hero */
-  .hero-gradient {
-    background: radial-gradient(
-      ellipse at top,
-      hsl(var(--primary) / 0.12),
-      transparent 60%
-    );
-  }
-
-  /* حاوية موحّدة */
-  .container-pro {
-    @apply mx-auto max-w-6xl px-4;
-  }
 }
