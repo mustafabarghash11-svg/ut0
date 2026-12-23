@@ -14,16 +14,14 @@ export function SideNav() {
 
   return (
     <>
-      {/* زر القائمة */}
       <button
         onClick={() => setOpen(true)}
         aria-label="فتح القائمة"
-        className="group fixed top-5 right-5 z-40 rounded-xl border border-border bg-card/80 p-3 backdrop-blur-lg transition-all hover:border-accent hover:bg-card hover:shadow-[0_0_24px_oklch(0.54_0.26_262/0.35)] active:scale-95"
+        className="group fixed right-5 top-5 z-40 rounded-xl border border-border bg-card/80 p-3 backdrop-blur-lg transition-all hover:border-accent hover:bg-card hover:shadow-[0_0_24px_oklch(0.54_0.26_262/0.35)] active:scale-95"
       >
         <Menu className="h-6 w-6 text-accent transition-transform group-hover:rotate-90" />
       </button>
 
-      {/* الطبقة المعتمة */}
       <div
         onClick={() => setOpen(false)}
         className={`fixed inset-0 z-40 bg-background/70 backdrop-blur-sm transition-opacity duration-300 ${
@@ -31,14 +29,12 @@ export function SideNav() {
         }`}
       />
 
-      {/* القائمة الجانبية */}
       <aside
         dir="rtl"
-        className={`fixed top-0 right-0 z-50 h-full w-80 max-w-[85vw] overflow-y-auto border-l border-border bg-card/95 shadow-2xl backdrop-blur-xl transition-transform duration-300 ease-out ${
+        className={`fixed right-0 top-0 z-50 h-full w-80 max-w-[85vw] overflow-y-auto border-l border-border bg-card/95 shadow-2xl backdrop-blur-xl transition-transform duration-300 ease-out ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        {/* رأس القائمة */}
         <div className="flex items-center justify-between border-b border-border p-5">
           <div className="flex items-center gap-3">
             <UltraLogo className="h-10 w-10 drop-shadow-[0_0_16px_oklch(0.54_0.26_262/0.5)]" />
@@ -53,7 +49,6 @@ export function SideNav() {
           </button>
         </div>
 
-        {/* كارت المستخدم */}
         {mounted && user && profile && (
           <Link
             to="/account"
@@ -80,7 +75,6 @@ export function SideNav() {
           </Link>
         )}
 
-        {/* الروابط */}
         <nav className="space-y-1 p-5">
           <NavLink to="/" onClick={() => setOpen(false)}>الصفحة الرئيسية</NavLink>
           <NavLink to="/games" onClick={() => setOpen(false)}>الألعاب</NavLink>
@@ -97,7 +91,6 @@ export function SideNav() {
             <NavLink to="/account" onClick={() => setOpen(false)}>حسابي</NavLink>
           )}
 
-          {/* أقسام مخصصة */}
           {data.customSections.length > 0 && (
             <div className="mt-3 border-t border-border pt-3">
               <p className="px-4 pb-2 text-xs tracking-widest text-muted-foreground">// أقسام</p>
@@ -115,7 +108,6 @@ export function SideNav() {
             </div>
           )}
 
-          {/* زر الديسكورد */}
           <a
             href={safeHref(data.discordLink)}
             target="_blank"
