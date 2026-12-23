@@ -9,6 +9,7 @@ import { EventCountdown } from "@/components/EventCountdown";
 import { CustomSectionView } from "@/components/CustomSectionView";
 import { StreamerCard } from "@/components/StreamerCard";
 import heroBgAsset from "@/assets/hero-bg.jpg.asset.json";
+import { Reveal } from "@/components/Reveal";
 const heroBg = heroBgAsset.url;
 
 export const Route = createFileRoute("/")({
