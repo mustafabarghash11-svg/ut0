@@ -1,3 +1,4 @@
+import { siteDataOptions, type SiteData } from "@/lib/site-store";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -74,6 +75,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: ({ context }): Promise<SiteData> => context.queryClient.ensureQueryData(siteDataOptions),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -83,12 +85,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "ULTRA TEAM" },
       { name: "description", content: "فريق يجمع عشاق الألعاب وصناع المحتوى" },
-      { name: "author", content: "Lovable" },
       { property: "og:title", content: "ULTRA TEAM" },
       { property: "og:description", content: "فريق يجمع عشاق الألعاب وصناع المحتوى" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {

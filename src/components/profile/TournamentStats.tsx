@@ -1,3 +1,4 @@
+import { LocalDate } from "@/components/LocalDate";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -245,7 +246,7 @@ export function RecentMatches({ userId, limit = 5 }: { userId: string; limit?: n
                 </div>
                 {m.scheduled_at && (
                   <div className="text-[10px] text-muted-foreground mt-1">
-                    {new Date(m.scheduled_at).toLocaleDateString("ar")}
+                    <LocalDate value={m.scheduled_at} dateOnly />
                   </div>
                 )}
               </div>
@@ -287,7 +288,7 @@ function ResultBadge({
     draw: { t: "تعادل", c: "bg-muted text-muted-foreground" },
     pending: { t: "—", c: "bg-muted" },
   };
-  const v = map[result];
+  const v = map[result] ?? { t: "—", c: "bg-muted" };
   return <span className={`text-[10px] font-bold px-2 py-1 rounded-full ${v.c}`}>{v.t}</span>;
 }
 

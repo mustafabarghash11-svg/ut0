@@ -106,6 +106,37 @@ export type Database = {
         }
         Relationships: []
       }
+      registration_rewards: {
+        Row: {
+          tournament_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          tournament_id: string
+          user_id: string
+        }
+        Update: {
+          tournament_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registration_rewards_tournament_id_fkey"
+            columns: ["tournament_id"]
+            isOneToOne: false
+            referencedRelation: "tournaments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "registration_rewards_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       shop_items: {
         Row: {
           created_at: string
@@ -505,6 +536,13 @@ export type Database = {
       adjust_member_rewards: {
         Args: { _amount: number; _kind: string; _user_id: string }
         Returns: Json
+      }
+      get_tournament_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          participant_count: number
+          tournament_id: string
+        }[]
       }
       has_role: {
         Args: {

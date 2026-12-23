@@ -1,3 +1,5 @@
+import { useLoaderData } from "@tanstack/react-router";
+import { getPublicSiteData } from "./public-data.functions";
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Json } from "@/integrations/supabase/types";
@@ -132,12 +134,7 @@ export function mergeWithDefaults(parsed: Partial<SiteData> | null | undefined):
  const p=parsed??{};
  return {...defaultData,...p,siteName:p.siteName||defaultData.siteName,tagline:p.tagline||defaultData.tagline,customSections:p.customSections??[],serverStats:p.serverStats??defaultData.serverStats,serverPerks:p.serverPerks??defaultData.serverPerks,streamers:p.streamers??[],upcomingEvent:p.upcomingEvent??null,leaderboard:p.leaderboard??[],hallOfFame:p.hallOfFame??[]};
 }
-async function fetchRemote():Promise<SiteData>{
- const {data,error}=await supabase.from("site_data").select("data").eq("id",SITE_ROW_ID).single();
- if(error) throw error;
- return mergeWithDefaults(data.data as Partial<SiteData>);
-}
-export const siteDataOptions = {queryKey:["site-data"],queryFn:fetchRemote,staleTime:30_000};
+export const siteDataOptions = {queryKey:["site-data"],queryFn:async()=>mergeWithDefaults(await getPublicSiteData()),staleTime:30_000};
 export const defaultData: SiteData = {
   siteName: "ULTRA TEAM",
   tagline: "فريق يجمع عشاق الألعاب وصناع المحتوى",
@@ -176,12 +173,13 @@ export const defaultData: SiteData = {
 
 export function loadData():SiteData {return defaultData;}
 export async function saveData(data:SiteData){
- const {error}=await supabase.from("site_data").upsert({id:SITE_ROW_ID,data:data as unknown as Json,updated_at:new Date().toISOString()});
+ const {error}=await supabase.from("site_data").upsert({id:SITE_ROW_ID,data:data as unknown as NonNullable<Json>,updated_at:new Date().toISOString()});
  if(error)throw error;
 }
 export function useSiteData(){
  const queryClient=useQueryClient();
- const {data}=useQuery({...siteDataOptions,initialData:defaultData});
+ const initialData=useLoaderData({from:"__root__"});
+ const {data}=useQuery({...siteDataOptions,initialData});
  useEffect(()=>{
  const channel=supabase.channel(`site-data-${crypto.randomUUID()}`).on("postgres_changes",{event:"UPDATE",schema:"public",table:"site_data",filter:"id=eq.main"},()=>{void queryClient.invalidateQueries({queryKey:siteDataOptions.queryKey});}).subscribe();
  return()=>{void supabase.removeChannel(channel);};
@@ -209,6 +207,7 @@ export function safeHref(url: string | undefined | null): string {
   if (!url) return "#";
   const trimmed = String(url).trim();
   if ((trimmed.startsWith("/") && !trimmed.startsWith("//") && !trimmed.includes("\\")) || trimmed.startsWith("#")) return trimmed;
+  if (trimmed.startsWith("//") || trimmed.includes("\\")) return "#";
   try {
     const u = new URL(trimmed, typeof window !== "undefined" ? window.location.origin : "http://localhost");
     if (u.protocol === "https:" || u.protocol === "http:" || u.protocol === "mailto:") return u.toString();

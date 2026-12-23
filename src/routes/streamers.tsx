@@ -8,6 +8,10 @@ export const Route = createFileRoute("/streamers")({
     meta: [
       { title: "المبدعون — ULTRA TEAM" },
       { name: "description", content: "تابع أفضل المبدعين والستريمرز في فريق ULTRA TEAM." },
+      { property: "og:title", content: "المبدعون — ULTRA TEAM" },
+      { property: "og:description", content: "تابع أفضل المبدعين والستريمرز في فريق ULTRA TEAM." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: StreamersPage,

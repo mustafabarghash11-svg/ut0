@@ -7,6 +7,10 @@ export const Route = createFileRoute("/hall-of-fame")({
     meta: [
       { title: "قاعة الأبطال — ULTRA TEAM" },
       { name: "description", content: "أبطال البطولات السابقة في فريق ULTRA TEAM." },
+      { property: "og:title", content: "قاعة الأبطال — ULTRA TEAM" },
+      { property: "og:description", content: "أبطال البطولات السابقة في فريق ULTRA TEAM." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: HallOfFamePage,

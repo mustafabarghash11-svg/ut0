@@ -1,3 +1,4 @@
+import { LocalDate } from "@/components/LocalDate";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -105,8 +106,8 @@ function MatchRowView({
 }) {
   const a = parts.filter((p) => p.match_id === m.id && p.side === "a");
   const b = parts.filter((p) => p.match_id === m.id && p.side === "b");
-  const labelA = m.side_a_team_id ? teams[m.side_a_team_id]?.name ?? "فريق A" : a.length === 1 ? profiles[a[0].user_id]?.display_name ?? "لاعب A" : "الطرف A";
-  const labelB = m.side_b_team_id ? teams[m.side_b_team_id]?.name ?? "فريق B" : b.length === 1 ? profiles[b[0].user_id]?.display_name ?? "لاعب B" : "الطرف B";
+  const labelA = m.side_a_team_id ? teams[m.side_a_team_id]?.name ?? "فريق A" : a.length === 1 ? profiles[a[0]?.user_id ?? ""]?.display_name ?? "لاعب A" : "الطرف A";
+  const labelB = m.side_b_team_id ? teams[m.side_b_team_id]?.name ?? "فريق B" : b.length === 1 ? profiles[b[0]?.user_id ?? ""]?.display_name ?? "لاعب B" : "الطرف B";
 
   const winA = m.status === "completed" && m.winner_side === "a";
   const winB = m.status === "completed" && m.winner_side === "b";
@@ -127,7 +128,7 @@ function MatchRowView({
           </div>
           {m.scheduled_at && (
             <div className="text-[10px] text-muted-foreground mt-1">
-              {new Date(m.scheduled_at).toLocaleString("ar")}
+              <LocalDate value={m.scheduled_at} />
             </div>
           )}
         </div>

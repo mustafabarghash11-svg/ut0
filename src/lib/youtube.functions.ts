@@ -8,8 +8,6 @@ const inputSchema = z.object({
   channelId: z.string().min(1).max(64).regex(/^[A-Za-z0-9_-]+$/),
 });
 
-const cache = new Map<string, { at: number; data: YouTubeStatus }>();
-const TTL_MS = 5 * 60 * 1000; // 5 minutes
 
 async function isShortById(videoId: string): Promise<boolean> {
   // Heuristic: shorts redirect from /shorts/{id}; use HEAD with no-redirect
@@ -40,8 +38,6 @@ export const getYouTubeStatus = createServerFn({ method: "GET" })
       };
     }
 
-    const cached = cache.get(data.channelId);
-    if (cached && Date.now() - cached.at < TTL_MS) return cached.data;
 
     const base = "https://www.googleapis.com/youtube/v3/search";
     const common = `&channelId=${encodeURIComponent(data.channelId)}&type=video&maxResults=1&key=${apiKey}`;
@@ -97,6 +93,5 @@ export const getYouTubeStatus = createServerFn({ method: "GET" })
       latestVideoPublishedAt,
       latestVideoIsShort,
     };
-    cache.set(data.channelId, { at: Date.now(), data: result });
     return result;
   });

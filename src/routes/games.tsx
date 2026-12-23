@@ -3,7 +3,7 @@ import { useSiteData, safeHref } from "@/lib/site-store";
 import { SideNav } from "@/components/SideNav";
 
 export const Route = createFileRoute("/games")({
-  head: () => ({ meta: [{ title: "الألعاب — ULTRA TEAM" }] }),
+  head: () => ({ meta: [{ title: "الألعاب — ULTRA TEAM" },{name:"description",content:"ألعاب فريق ULTRA TEAM"},{property:"og:title",content:"الألعاب — ULTRA TEAM"},{property:"og:description",content:"ألعاب فريق ULTRA TEAM"},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}] }),
   component: GamesPage,
 });
 

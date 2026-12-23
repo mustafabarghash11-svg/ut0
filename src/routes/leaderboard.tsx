@@ -7,6 +7,10 @@ export const Route = createFileRoute("/leaderboard")({
     meta: [
       { title: "أفضل اللاعبين — ULTRA TEAM" },
       { name: "description", content: "ترتيب أفضل اللاعبين في فريق ULTRA TEAM." },
+      { property: "og:title", content: "أفضل اللاعبين — ULTRA TEAM" },
+      { property: "og:description", content: "ترتيب أفضل اللاعبين في فريق ULTRA TEAM." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: LeaderboardPage,

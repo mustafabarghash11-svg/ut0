@@ -5,6 +5,7 @@ import { CustomSectionView } from "@/components/CustomSectionView";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/s/$slug")({
+  head: () => ({ meta: [{title:"أقسام المجتمع — ULTRA TEAM"},{name:"description",content:"أقسام مجتمع ULTRA TEAM"},{property:"og:title",content:"أقسام المجتمع — ULTRA TEAM"},{property:"og:description",content:"أقسام مجتمع ULTRA TEAM"},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}] }),
   component: SectionPage,
 });
 

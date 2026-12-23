@@ -1,3 +1,7 @@
+import { LocalDate } from "@/components/LocalDate";
+import { useQuery,useQueryClient } from "@tanstack/react-query";
+import { getPublicTournaments } from "@/lib/public-data.functions";
+import { DataError,DataNotFound } from "@/components/DataFeedback";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,11 +15,18 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Trophy, Users, Calendar, Gift } from "lucide-react";
 import { TournamentMatchesDialog } from "@/components/TournamentMatchesDialog";
 
+const tournamentOptions={queryKey:["public-tournaments"],queryFn:()=>getPublicTournaments(),staleTime:10_000};
 export const Route = createFileRoute("/tournaments")({
+  loader: ({context})=>context.queryClient.ensureQueryData(tournamentOptions),
+  errorComponent:DataError,notFoundComponent:DataNotFound,
   head: () => ({
     meta: [
       { title: "البطولات — ULTRA TEAM" },
       { name: "description", content: "سجّل في بطولات فريق ULTRA TEAM أونلاين." },
+      { property: "og:title", content: "البطولات — ULTRA TEAM" },
+      { property: "og:description", content: "سجّل في بطولات فريق ULTRA TEAM أونلاين." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: TournamentsPage,
@@ -35,35 +46,18 @@ type Tournament = {
 
 function TournamentsPage() {
   const { user } = useAuth();
-  const [items, setItems] = useState<Tournament[]>([]);
-  const [counts, setCounts] = useState<Record<string, number>>({});
-  const [registered, setRegistered] = useState<Set<string>>(new Set());
-  const [loading, setLoading] = useState(true);
-
-  async function load() {
-    setLoading(true);
-    const { data: t } = await supabase
-      .from("tournaments")
-      .select("*")
-      .neq("status", "cancelled")
-      .order("start_date", { ascending: true });
-    setItems((t as Tournament[]) ?? []);
-
-    const { data: regs } = await supabase
-      .from("tournament_registrations")
-      .select("tournament_id, user_id");
-    const c: Record<string, number> = {};
-    const mine = new Set<string>();
-    (regs ?? []).forEach((r: any) => {
-      c[r.tournament_id] = (c[r.tournament_id] ?? 0) + 1;
-      if (user && r.user_id === user.id) mine.add(r.tournament_id);
-    });
-    setCounts(c);
-    setRegistered(mine);
-    setLoading(false);
+  const queryClient=useQueryClient();
+  const {data:loaded}=useQuery({...tournamentOptions,initialData:Route.useLoaderData()});
+  const items=loaded.items;const counts=loaded.counts;
+  const [registered,setRegistered]=useState<Set<string>>(new Set());
+  const loading=false;
+  async function load(){
+    await queryClient.invalidateQueries({queryKey:tournamentOptions.queryKey});
+    if(!user){setRegistered(new Set());return;}
+    const {data:regs}=await supabase.from("tournament_registrations").select("tournament_id").eq("user_id",user.id);
+    setRegistered(new Set((regs??[]).map(r=>r.tournament_id)));
   }
-
-  useEffect(() => { load(); }, [user?.id]);
+  useEffect(()=>{void load();},[user?.id]);
 
   return (
     <div dir="rtl" className="min-h-screen bg-background text-foreground">
@@ -161,7 +155,7 @@ function TournamentCard({ t, count, isRegistered, userLoggedIn, onChange }: {
         <h3 className="font-black text-lg mb-1">{t.title}</h3>
         {t.description && <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{t.description}</p>}
         <div className="space-y-1.5 text-xs text-muted-foreground mt-auto">
-          <div className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" />{new Date(t.start_date).toLocaleString("ar")}</div>
+          <div className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" /><LocalDate value={t.start_date} /></div>
           <div className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5" />{count} / {t.max_participants}</div>
           {t.prize && <div className="flex items-center gap-1.5"><Gift className="w-3.5 h-3.5" />{t.prize}</div>}
         </div>

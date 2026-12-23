@@ -8,6 +8,20 @@
       "when": 1798041758749,
       "tag": "0000_import_ultra_team_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798041868269,
+      "tag": "0001_secure_tournament_rewards_and_counts",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798042249612,
+      "tag": "0002_restrict_internal_trigger_functions",
+      "breakpoints": true
     }
   ]
 }

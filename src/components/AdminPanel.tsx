@@ -1,4 +1,5 @@
-import { useNavigate } from "@tanstack/react-router";
+import { LocalDate } from "@/components/LocalDate";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -17,13 +18,8 @@ import { toast, Toaster } from "sonner";
 
 export function AdminPage() {
   const { user, isAdmin, loading } = useAuth();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (!loading && (!user || !isAdmin)) navigate({ to: "/" });
-  }, [loading, user, isAdmin, navigate]);
-
-  if (loading || !user || !isAdmin) {
+  if (!loading && (!user || !isAdmin)) return <div dir="rtl" className="min-h-screen flex flex-col items-center justify-center gap-4 bg-background"><SideNav/><h1 className="text-2xl font-black">لوحة الإدارة محمية</h1><p>الدخول متاح لحسابات الإدارة المعتمدة فقط.</p><Button asChild><Link to="/auth">تسجيل الدخول</Link></Button><Link to="/">العودة للرئيسية</Link></div>;
+  if (loading) {
     return <div dir="rtl" className="min-h-screen flex items-center justify-center bg-background text-muted-foreground"><SideNav />جارٍ التحقق...</div>;
   }
 
@@ -171,7 +167,7 @@ export function TournamentsAdmin() {
                 <TableCell>{t.image_url ? <img src={t.image_url} alt="" className="w-12 h-12 object-cover rounded" /> : <span className="text-muted-foreground text-xs">—</span>}</TableCell>
                 <TableCell className="font-bold">{t.title}</TableCell>
                 <TableCell>{t.game}</TableCell>
-                <TableCell className="text-xs whitespace-nowrap">{new Date(t.start_date).toLocaleString("ar")}</TableCell>
+                <TableCell className="text-xs whitespace-nowrap"><LocalDate value={t.start_date} /></TableCell>
                 <TableCell>{t.max_participants}</TableCell>
                 <TableCell className="text-xs">{t.prize ?? "—"}</TableCell>
                 <TableCell><span className="text-xs px-2 py-1 rounded bg-muted">{t.status}</span></TableCell>
@@ -274,7 +270,7 @@ export function RegistrationsAdmin() {
                     {r.status === "rejected" && <Badge variant="destructive">مرفوض</Badge>}
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
-                    {r.tournaments?.title} • {r.tournaments?.game} • {new Date(r.created_at).toLocaleString("ar")}
+                    {r.tournaments?.title} • {r.tournaments?.game} • <LocalDate value={r.created_at} />
                   </p>
                 </div>
                 <Button size="icon" variant="ghost" onClick={() => remove(r.id)}><Trash2 className="w-4 h-4 text-red-500" /></Button>
@@ -365,7 +361,7 @@ export function TeamsAdmin() {
       (regs ?? []).forEach((r: any) => {
         if (!r.team_id) return;
         if (!grouped[r.team_id]) grouped[r.team_id] = [];
-        grouped[r.team_id].push({ ...r, profile: profMap[r.user_id] });
+        grouped[r.team_id]?.push({ ...r, profile: profMap[r.user_id] });
       });
       setMembers(grouped);
     } else setMembers({});
@@ -521,7 +517,7 @@ export function ShopAdmin() {
                 <TableCell><Input type="number" value={editForm.stock} onChange={(e) => setEditForm({ ...editForm, stock: +e.target.value })} className="w-24" /></TableCell>
                 <TableCell><input type="checkbox" checked={!!editForm.is_active} onChange={(e) => setEditForm({ ...editForm, is_active: e.target.checked })} /></TableCell>
                 <TableCell><Textarea value={editForm.description} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} rows={1} className="min-w-48" /></TableCell>
-                <TableCell className="text-xs">{new Date(it.created_at).toLocaleDateString("ar")}</TableCell>
+                <TableCell className="text-xs"><LocalDate value={it.created_at} dateOnly /></TableCell>
                 <TableCell><div className="flex gap-1">
                   <Button size="icon" variant="ghost" onClick={saveEdit}><Save className="w-4 h-4 text-green-500" /></Button>
                   <Button size="icon" variant="ghost" onClick={() => setEditingId(null)}><X className="w-4 h-4" /></Button>
@@ -539,7 +535,7 @@ export function ShopAdmin() {
                   </button>
                 </TableCell>
                 <TableCell className="text-xs max-w-xs truncate">{it.description ?? "—"}</TableCell>
-                <TableCell className="text-xs whitespace-nowrap">{new Date(it.created_at).toLocaleDateString("ar")}</TableCell>
+                <TableCell className="text-xs whitespace-nowrap"><LocalDate value={it.created_at} dateOnly /></TableCell>
                 <TableCell><div className="flex gap-1">
                   <Button size="icon" variant="ghost" onClick={() => startEdit(it)}><Pencil className="w-4 h-4" /></Button>
                   <Button size="icon" variant="ghost" onClick={() => remove(it.id)}><Trash2 className="w-4 h-4 text-red-500" /></Button>
@@ -623,7 +619,7 @@ export function OrdersAdmin() {
                   className="min-w-40 text-xs"
                 />
               </TableCell>
-              <TableCell className="text-xs whitespace-nowrap">{new Date(o.created_at).toLocaleString("ar")}</TableCell>
+              <TableCell className="text-xs whitespace-nowrap"><LocalDate value={o.created_at} /></TableCell>
             </TableRow>
           ))}
         </TableBody>
@@ -803,7 +799,7 @@ export function MembersAdmin() {
                   </select>
                 </TableCell>
                 <TableCell><Textarea value={editForm.bio} onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })} rows={1} className="min-w-48" /></TableCell>
-                <TableCell className="text-xs">{new Date(p.created_at).toLocaleDateString("ar")}</TableCell>
+                <TableCell className="text-xs"><LocalDate value={p.created_at} dateOnly /></TableCell>
                 <TableCell><div className="flex gap-1">
                   <Button size="icon" variant="ghost" onClick={saveEdit}><Save className="w-4 h-4 text-green-500" /></Button>
                   <Button size="icon" variant="ghost" onClick={() => setEditingId(null)}><X className="w-4 h-4" /></Button>
@@ -824,7 +820,7 @@ export function MembersAdmin() {
                   </select>
                 </TableCell>
                 <TableCell className="text-xs max-w-xs truncate">{p.bio ?? "—"}</TableCell>
-                <TableCell className="text-xs whitespace-nowrap">{new Date(p.created_at).toLocaleDateString("ar")}</TableCell>
+                <TableCell className="text-xs whitespace-nowrap"><LocalDate value={p.created_at} dateOnly /></TableCell>
                 <TableCell><Button size="icon" variant="ghost" onClick={() => startEdit(p)}><Pencil className="w-4 h-4" /></Button></TableCell>
               </TableRow>
             ))}
@@ -865,7 +861,7 @@ export function MatchesAdmin() {
   async function loadTournaments() {
     const { data } = await supabase.from("tournaments").select("id, title, game").order("start_date", { ascending: false });
     setTournaments(data ?? []);
-    if (!tournamentId && data && data.length) setTournamentId(data[0].id);
+    if (!tournamentId && data && data.length) setTournamentId(data[0]?.id ?? "");
   }
 
   async function loadAll(tId: string) {

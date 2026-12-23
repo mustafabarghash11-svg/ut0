@@ -1,3 +1,7 @@
+import { LocalDate } from "@/components/LocalDate";
+import { useQuery,useQueryClient } from "@tanstack/react-query";
+import { getPublicShop } from "@/lib/public-data.functions";
+import { DataError,DataNotFound } from "@/components/DataFeedback";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,11 +13,18 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Coins, Package } from "lucide-react";
 
+const shopOptions={queryKey:["public-shop"],queryFn:()=>getPublicShop(),staleTime:10_000};
 export const Route = createFileRoute("/shop")({
+  loader: ({context})=>context.queryClient.ensureQueryData(shopOptions),
+  errorComponent:DataError,notFoundComponent:DataNotFound,
   head: () => ({
     meta: [
       { title: "متجر النقاط — ULTRA TEAM" },
       { name: "description", content: "استبدل نقاطك بجوائز حصرية." },
+      { property: "og:title", content: "متجر النقاط — ULTRA TEAM" },
+      { property: "og:description", content: "استبدل نقاطك بجوائز حصرية." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ShopPage,
@@ -40,21 +51,22 @@ type Order = {
 
 function ShopPage() {
   const { user, profile, refresh } = useAuth();
-  const [items, setItems] = useState<Item[]>([]);
+  const queryClient=useQueryClient();
+  const {data:items}=useQuery({...shopOptions,initialData:Route.useLoaderData()});
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
 
   async function load() {
     setLoading(true);
-    const { data } = await supabase.from("shop_items").select("*").eq("is_active", true).order("price_points");
-    setItems((data as Item[]) ?? []);
+    await queryClient.invalidateQueries({queryKey:shopOptions.queryKey});
     if (user) {
       const { data: o } = await supabase
         .from("shop_orders")
         .select("id, item_id, points_spent, status, created_at, shop_items(name)")
+        .eq("user_id",user.id)
         .order("created_at", { ascending: false });
       setOrders((o as any[]) ?? []);
-    }
+    } else setOrders([]);
     setLoading(false);
   }
 
@@ -101,7 +113,7 @@ function ShopPage() {
                 <div key={o.id} className="rounded-xl bg-card border border-border p-4 flex items-center justify-between">
                   <div>
                     <div className="font-bold">{o.shop_items?.name ?? "—"}</div>
-                    <div className="text-xs text-muted-foreground">{new Date(o.created_at).toLocaleString("ar")} · {o.points_spent} نقطة</div>
+                    <div className="text-xs text-muted-foreground"><LocalDate value={o.created_at} /> · {o.points_spent} نقطة</div>
                   </div>
                   <StatusBadge status={o.status} />
                 </div>

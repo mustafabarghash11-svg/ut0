@@ -1,0 +1,3 @@
+import { Link,useRouter,type ErrorComponentProps } from "@tanstack/react-router";
+export function DataError({reset}:ErrorComponentProps){const router=useRouter();return <div dir="rtl" className="min-h-screen flex flex-col items-center justify-center gap-4 bg-background"><h1>تعذر تحميل البيانات</h1><button onClick={()=>{void router.invalidate();reset();}}>حاول مرة أخرى</button><Link to="/">العودة للرئيسية</Link></div>;}
+export function DataNotFound(){return <div dir="rtl" className="min-h-screen flex flex-col items-center justify-center gap-4"><h1>الصفحة غير موجودة</h1><Link to="/">العودة للرئيسية</Link></div>;}

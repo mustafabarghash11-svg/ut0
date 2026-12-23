@@ -5,15 +5,15 @@
       "capability": "code",
       "source": "archive",
       "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Import all routes and assets"
+      "status": "verified",
+      "next_action": ""
     },
     {
       "capability": "schema",
       "source": "SQL migrations",
       "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Create Cloud schema and secure policies"
+      "status": "verified",
+      "next_action": ""
     },
     {
       "capability": "records",
@@ -33,36 +33,36 @@
       "capability": "authorization",
       "source": "roles and policies",
       "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Audit role checks and policies"
+      "status": "verified",
+      "next_action": ""
     },
     {
       "capability": "uploaded file bytes",
       "source": "bundled game images",
       "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Upload to Lovable Assets"
+      "status": "verified",
+      "next_action": ""
     },
     {
       "capability": "external providers",
       "source": "YouTube and Discord",
       "outcome": "preserve",
       "status": "pending",
-      "next_action": "Configure required secrets and Discord callback"
+      "next_action": "Provide YOUTUBE_API_KEY, real Discord invitation and valid server ID with widget enabled; supplied ID returns 404."
     },
     {
       "capability": "public endpoints",
       "source": "Discord points and XP",
       "outcome": "preserve",
-      "status": "in_progress",
-      "next_action": "Authenticate bot requests"
+      "status": "partially_verified",
+      "next_action": "Both reject missing caller secret; provide DISCORD_BOT_SECRET and run externally hosted bot for authorized end-to-end verification."
     },
     {
       "capability": "callbacks",
       "source": "Discord callback",
-      "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Configure OAuth credentials and callback"
+      "outcome": "replaced",
+      "status": "blocked",
+      "next_action": "Discord sign-in is unsupported on Cloud; email/password flow implemented instead. Source callback not deployed."
     },
     {
       "capability": "webhooks",
@@ -76,7 +76,7 @@
       "source": "Discord standalone bot",
       "outcome": "preserve",
       "status": "pending",
-      "next_action": "Retain source and document external hosting"
+      "next_action": "Bot source retained under discord-bot; needs separate persistent hosting and configured SITE_URL, BOT_SECRET, DISCORD_TOKEN."
     },
     {
       "capability": "secrets",
@@ -96,8 +96,22 @@
       "capability": "verification",
       "source": "preview and data flow",
       "outcome": "verify",
+      "status": "partially_verified",
+      "next_action": "Public routes, mobile, editor save, registration and member redemption exercised; 11 tests passed. Email confirmation and recovery delivery, imported identities, provider and published checks pending."
+    },
+    {
+      "capability": "owner administration",
+      "source": "No owner account specified",
+      "outcome": "configure",
       "status": "pending",
-      "next_action": "Exercise routes and Cloud writes"
+      "next_action": "User supplies email, signs up and verifies ownership; assign admin only to that confirmed account."
     }
+  ],
+  "verification_notes": [
+    "Temporary test account used, not owner account.",
+    "All created test tournaments, items, orders and temporary admin role cleaned up.",
+    "Existing record exports absent; defaults are the supplied source content, not live historical records.",
+    "Image upload preserves supplied inline-image behavior; public storage bucket creation refused by workspace policy.",
+    "Public tournament counts expose only counts, not registration details."
   ]
 }

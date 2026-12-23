@@ -16,6 +16,10 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "ULTRA TEAM — فريق الألعاب وصناع المحتوى" },
       { name: "description", content: "انضم إلى ULTRA TEAM، أكبر مجتمع عربي للاعبين." },
+      { property: "og:title", content: "ULTRA TEAM — فريق الألعاب وصناع المحتوى" },
+      { property: "og:description", content: "انضم إلى ULTRA TEAM، أكبر مجتمع عربي للاعبين." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Home,

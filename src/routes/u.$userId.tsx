@@ -9,6 +9,10 @@ export const Route = createFileRoute("/u/$userId")({
     meta: [
       { title: "بروفايل اللاعب — ULTRA TEAM" },
       { name: "description", content: "بروفايل عام للاعب في فريق ULTRA TEAM." },
+      { property: "og:title", content: "بروفايل اللاعب — ULTRA TEAM" },
+      { property: "og:description", content: "بروفايل عام للاعب في فريق ULTRA TEAM." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: PublicProfilePage,

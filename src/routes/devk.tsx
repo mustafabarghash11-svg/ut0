@@ -607,7 +607,9 @@ function BlockEditor({ block, onChange }: { block: Block; onChange: (patch: Part
       const j = i + dir;
       if (j < 0 || j >= items.length) return;
       const arr = [...items];
-      [arr[i], arr[j]] = [arr[j], arr[i]];
+      const left = arr[i]; const right = arr[j];
+      if (left === undefined || right === undefined) return;
+      [arr[i], arr[j]] = [right, left];
       onChange({ items: arr } as Partial<Block>);
     };
     return (

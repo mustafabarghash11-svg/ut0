@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
@@ -16,6 +16,10 @@ export const Route = createFileRoute("/account")({
     meta: [
       { title: "حسابي — ULTRA TEAM" },
       { name: "description", content: "صفحة حساب العضو في فريق ULTRA TEAM." },
+      { property: "og:title", content: "حسابي — ULTRA TEAM" },
+      { property: "og:description", content: "صفحة حساب العضو في فريق ULTRA TEAM." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AccountPage,
@@ -44,10 +48,6 @@ function AccountPage() {
   });
 
   useEffect(() => {
-    if (!loading && !user) navigate({ to: "/auth" });
-  }, [loading, user, navigate]);
-
-  useEffect(() => {
     if (profile) {
       setForm({
         display_name: profile.display_name ?? "",
@@ -72,6 +72,8 @@ function AccountPage() {
     else { setMsg("تم الحفظ ✓"); refresh(); }
   }
 
+  if (!loading && !user) return <div dir="rtl" className="min-h-screen flex flex-col items-center justify-center gap-4 bg-background"><SideNav/><h1 className="text-2xl font-black">حسابي</h1><p>سجل دخولك لعرض ملفك الشخصي.</p><Button asChild><Link to="/auth">تسجيل الدخول</Link></Button></div>;
+
   if (loading || !profile) {
     return (
       <div dir="rtl" className="min-h-screen bg-background text-foreground flex items-center justify-center">
@@ -93,7 +95,7 @@ function AccountPage() {
             <p className="text-accent font-bold tracking-widest text-sm mb-1">// MY ACCOUNT</p>
             <h1 className="text-4xl font-black">حسابي</h1>
           </div>
-          <Button variant="outline" onClick={() => signOut().then(() => navigate({ to: "/" }))}>
+          <Button variant="outline" onClick={() => signOut().then(() => navigate({ to: "/auth", replace:true }))}>
             <LogOut className="w-4 h-4 ml-2" /> خروج
           </Button>
         </div>
