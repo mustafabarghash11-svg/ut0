@@ -11,6 +11,7 @@ import { StreamerCard } from "@/components/StreamerCard";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { GlowCard } from "@/components/GlowCard";
+import { IconBadge } from "@/components/IconBadge";
 import { Footer } from "@/components/Footer";
 import heroBgAsset from "@/assets/hero-bg.jpg.asset.json";
 const heroBg = heroBgAsset.url;
@@ -33,7 +34,7 @@ function Home() {
   const [data] = useSiteData();
 
   return (
-    <div dir="rtl" className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div dir="rtl" className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <SideNav />
 
       {/* ===== Hero ===== */}
@@ -114,10 +115,10 @@ function Home() {
           <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
             {data.serverStats.map((s, i) => (
               <Reveal key={s.id} delay={i * 80}>
-                <GlowCard className="text-center">
-                  <div className="mb-3 text-4xl">{s.icon}</div>
-                  <div className="mb-1 text-3xl font-black text-accent md:text-4xl">{s.value}</div>
-                  <div className="text-sm text-muted-foreground">{s.label}</div>
+                <GlowCard className="flex flex-col items-center text-center">
+                  <IconBadge emoji={s.icon} size="lg" />
+                  <div className="mt-4 text-3xl font-black text-accent md:text-4xl">{s.value}</div>
+                  <div className="mt-1 text-sm text-muted-foreground">{s.label}</div>
                 </GlowCard>
               </Reveal>
             ))}
@@ -135,7 +136,7 @@ function Home() {
             {data.serverPerks.map((p, i) => (
               <Reveal key={p.id} delay={i * 80}>
                 <GlowCard className="flex items-start gap-4">
-                  <div className="shrink-0 text-4xl">{p.icon}</div>
+                  <IconBadge emoji={p.icon} size="md" />
                   <div>
                     <h3 className="mb-1 text-xl font-black">{p.title}</h3>
                     <p className="text-sm leading-relaxed text-muted-foreground">{p.description}</p>
