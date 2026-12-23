@@ -1,0 +1,103 @@
+{
+  "source": "code-archive",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "archive",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Import all routes and assets"
+    },
+    {
+      "capability": "schema",
+      "source": "SQL migrations",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Create Cloud schema and secure policies"
+    },
+    {
+      "capability": "records",
+      "source": "No export attached",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request CSV/JSON exports after preview"
+    },
+    {
+      "capability": "auth identities",
+      "source": "No users export",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request original IDs and emails; verify first login"
+    },
+    {
+      "capability": "authorization",
+      "source": "roles and policies",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Audit role checks and policies"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "bundled game images",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Upload to Lovable Assets"
+    },
+    {
+      "capability": "external providers",
+      "source": "YouTube and Discord",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Configure required secrets and Discord callback"
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Discord points and XP",
+      "outcome": "preserve",
+      "status": "in_progress",
+      "next_action": "Authenticate bot requests"
+    },
+    {
+      "capability": "callbacks",
+      "source": "Discord callback",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Configure OAuth credentials and callback"
+    },
+    {
+      "capability": "webhooks",
+      "source": "none detected",
+      "outcome": "none",
+      "status": "not_applicable",
+      "next_action": ""
+    },
+    {
+      "capability": "schedules",
+      "source": "Discord standalone bot",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Retain source and document external hosting"
+    },
+    {
+      "capability": "secrets",
+      "source": "Excluded .env",
+      "outcome": "configure",
+      "status": "pending",
+      "next_action": "Use secure secrets settings"
+    },
+    {
+      "capability": "cutover",
+      "source": "Unpublished app",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Update Discord URLs after publish"
+    },
+    {
+      "capability": "verification",
+      "source": "preview and data flow",
+      "outcome": "verify",
+      "status": "pending",
+      "next_action": "Exercise routes and Cloud writes"
+    }
+  ]
+}

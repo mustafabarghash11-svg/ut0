@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Preserve the imported ULTRA TEAM pages in TanStack Start with the target pinned framework versions; this keeps the supplied experience compatible with hosting.
+- Use Lovable Cloud for persistent content, profiles, tournaments and shop transactions; enforce authorization and reward changes in PostgreSQL.
+- Keep shared admin screens in src/components/AdminPanel.tsx, not route exports, because automatic route splitting separates route components.
+- Retain the standalone Discord bot under discord-bot for external hosting; a persistent gateway process cannot run as a website worker.
