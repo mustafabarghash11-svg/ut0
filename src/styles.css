@@ -3,7 +3,16 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-
+@layer base {
+  html {
+    font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
 /*
  * Design system definition.
  *
