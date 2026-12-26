@@ -62,44 +62,53 @@ export type Database = {
       }
       profiles: {
         Row: {
+          avatar_path: string | null
           avatar_url: string | null
           bio: string | null
           created_at: string
           discord_username: string | null
           display_name: string
           favorite_game: string | null
+          favorite_games: string[]
           id: string
           level: number
           points: number
+          social_links: NonNullable<Json>
           updated_at: string
           user_id: string
           xp: number
         }
         ComputedFields: never
         Insert: {
+          avatar_path?: string | null
           avatar_url?: string | null
           bio?: string | null
           created_at?: string
           discord_username?: string | null
           display_name: string
           favorite_game?: string | null
+          favorite_games?: string[]
           id?: string
           level?: number
           points?: number
+          social_links?: NonNullable<Json>
           updated_at?: string
           user_id: string
           xp?: number
         }
         Update: {
+          avatar_path?: string | null
           avatar_url?: string | null
           bio?: string | null
           created_at?: string
           discord_username?: string | null
           display_name?: string
           favorite_game?: string | null
+          favorite_games?: string[]
           id?: string
           level?: number
           points?: number
+          social_links?: NonNullable<Json>
           updated_at?: string
           user_id?: string
           xp?: number

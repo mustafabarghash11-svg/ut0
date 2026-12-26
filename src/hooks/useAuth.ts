@@ -2,19 +2,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import type { Profile } from "@/lib/profile";
 
-export type Profile = {
-  id: string;
-  user_id: string;
-  display_name: string;
-  avatar_url: string | null;
-  discord_username: string | null;
-  favorite_game: string | null;
-  bio: string | null;
-  points: number;
-  xp: number;
-  level: number;
-};
+export type { Profile } from "@/lib/profile";
 
 export function useAuth() {
   const queryClient=useQueryClient();
